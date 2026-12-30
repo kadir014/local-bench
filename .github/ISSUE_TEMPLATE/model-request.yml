@@ -1,0 +1,50 @@
+name: Model request
+description: Suggest an open-weight model for a local benchmark run.
+title: "[Model request] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest a model you would like to see tested. Requests are reviewed individually and depend on hardware compatibility and available time.
+  - type: input
+    id: model
+    attributes:
+      label: Model name
+      placeholder: "Qwen3-8B"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Model source
+      description: Link to the model card or checkpoint.
+      placeholder: "https://huggingface.co/owner/model"
+    validations:
+      required: true
+  - type: input
+    id: quant
+    attributes:
+      label: Preferred quantization
+      description: Optional. Include a GGUF link if you have a particular quant in mind.
+      placeholder: "Q4_K_M"
+  - type: dropdown
+    id: suites
+    attributes:
+      label: Preferred scoring suite
+      options:
+        - "HumanEval"
+        - "IFEval"
+        - "Both"
+        - "No preference"
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why this model?
+      description: Optional. Tell us what you would like to learn or compare.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional details
+      description: Add any relevant model settings, reasoning modes, or hardware requirements you know about.

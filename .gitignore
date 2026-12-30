@@ -1,0 +1,6 @@
+# Local editor and legacy export tools are excluded from public publishing.
+editor.html
+js/editor.js
+js/entry-form.js
+js/legacy-export.js
+tests/

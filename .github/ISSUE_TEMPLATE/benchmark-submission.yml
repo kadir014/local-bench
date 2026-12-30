@@ -1,0 +1,141 @@
+name: Benchmark submission
+description: Submit a local benchmark run for manual review.
+title: "[Benchmark] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit one run per issue. No fork or code changes are needed.
+        The maintainer reviews each submission and may request clarification or decline it.
+  - type: input
+    id: family
+    attributes:
+      label: Model family
+      placeholder: "Qwen"
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model name
+      description: Use the model name without the quantization suffix.
+      placeholder: "Qwen3"
+    validations:
+      required: true
+  - type: input
+    id: model-revision
+    attributes:
+      label: Model source and revision
+      description: Link to the exact checkpoint, ideally a Hugging Face tree URL with the full commit SHA.
+      placeholder: "https://huggingface.co/owner/model/tree/<commit-sha>"
+    validations:
+      required: true
+  - type: input
+    id: parameters
+    attributes:
+      label: Parameters
+      description: Total and active parameters in billions. For dense models these are equal.
+      placeholder: "Total 30B, active 3B"
+    validations:
+      required: true
+  - type: input
+    id: quant
+    attributes:
+      label: Quantization
+      placeholder: "Q4_K_M"
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware
+      description: Include GPU, total VRAM, CPU and system RAM.
+      placeholder: "RTX 4070 12 GB, Ryzen 5 7500F, 32 GB RAM"
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Allocated context (tokens)
+      placeholder: "16384"
+    validations:
+      required: true
+  - type: input
+    id: layers
+    attributes:
+      label: GPU layers / total layers
+      placeholder: "35 / 40"
+    validations:
+      required: true
+  - type: input
+    id: suite
+    attributes:
+      label: Scoring suite
+      placeholder: "HumanEval, IFEval or any other dataset used"
+    validations:
+      required: true
+  - type: input
+    id: protocol
+    attributes:
+      label: Protocol version
+      description: Give the exact protocol used. If it differs from the leaderboard protocol, explain the differences in the notes.
+      placeholder: "HE_V1 or HE_V1_R"
+    validations:
+      required: true
+  - type: dropdown
+    id: reasoning
+    attributes:
+      label: Reasoning
+      options:
+        - "Off"
+        - "On"
+    validations:
+      required: true
+  - type: input
+    id: effort
+    attributes:
+      label: Reasoning effort
+      description: If reasoning was on, give the setting used, or state that no effort setting is available.
+  - type: input
+    id: score
+    attributes:
+      label: Score (%)
+      description: Enter the measured percentage, or N/A if the run could not be scored. Explain failures in the notes.
+      placeholder: "72.5"
+    validations:
+      required: true
+  - type: input
+    id: speed
+    attributes:
+      label: Average speed (tok/s)
+      placeholder: "45.2"
+    validations:
+      required: true
+  - type: input
+    id: time
+    attributes:
+      label: LLM generation time (seconds)
+      description: Total time generating tokens, excluding loading and evaluation.
+      placeholder: "82.4"
+    validations:
+      required: true
+  - type: input
+    id: vram
+    attributes:
+      label: Peak GPU VRAM (GB)
+      description: Highest total GPU memory usage observed during the run.
+      placeholder: "10.8"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Run notes and evidence
+      description: Include the inference software and version, relevant settings, run date, protocol deviations, and any logs or screenshots available. Explain any missing measurements.
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I measured these results on local hardware and have described the run accurately.
+          required: true
